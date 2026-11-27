@@ -45,9 +45,10 @@ const header = (active) => `
       <a class="btn btn--sm" href="/contact/">Request a Callback</a>
     </nav>
     <a class="btn btn--sm" href="/contact/">Request a Callback</a>
-    <button class="burger" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><span></span></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span></button>
   </div>
 </header>
+<div class="nav-scrim" aria-hidden="true"></div>
 <div class="header-spacer" aria-hidden="true"></div>`;
 
 const footer = `

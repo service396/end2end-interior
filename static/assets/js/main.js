@@ -9,12 +9,16 @@
 
   /* Mobile menu */
   var burger = $('.burger');
+  var setMenu = function (open) {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
   if (burger) {
-    burger.addEventListener('click', function () {
-      var open = document.body.classList.toggle('menu-open');
-      burger.setAttribute('aria-expanded', open);
-    });
-    $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }); });
+    burger.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
+    $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    var scrim = $('.nav-scrim'); if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1120) setMenu(false); });
   }
 
   /* Scroll reveal: fade up once, stagger siblings */
@@ -140,7 +144,7 @@
     if (e.key !== 'Escape') return;
     if (lb && lb.classList.contains('is-open')) closeLb();
     if (zoom && zoom.classList.contains('is-open')) zoom.click();
-    if (document.body.classList.contains('menu-open')) burger.click();
+    if (document.body.classList.contains('menu-open')) setMenu(false);
   });
 
   /* Filter chips */
