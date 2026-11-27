@@ -1,0 +1,21 @@
+{
+  "name": "end2end-interior",
+  "version": "1.0.0",
+  "description": "End2End Interior website",
+  "scripts": {
+    "build": "node src/build.js",
+    "images": "node tools/fetch-images.mjs",
+    "dev": "node src/build.js && npx --yes serve dist"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jost": "^5.3.0",
+    "sharp": "^0.35.5"
+  },
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
