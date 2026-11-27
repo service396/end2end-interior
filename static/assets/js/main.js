@@ -110,6 +110,7 @@
       lastFocus = card;
       $('[data-lb-name]', lb).textContent = card.getAttribute('data-name');
       $('[data-lb-sub]', lb).textContent = card.getAttribute('data-sub');
+      lb.classList.toggle('is-landscape', card.getAttribute('data-shape') === 'landscape');
       var src = card.getAttribute('data-video'), poster = card.getAttribute('data-poster'), player = $('.lightbox__player', lb);
       if (src) {
         player.innerHTML = '<video controls autoplay playsinline preload="metadata" poster="' + poster + '"><source src="' + src + '" type="video/mp4"></video>';

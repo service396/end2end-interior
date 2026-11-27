@@ -158,7 +158,8 @@ VIDEOS.forEach((v, i) => {
   if (fs.existsSync(path.join(VIDEO_DIR, `testimonial-${n}.mp4`))) {
     v.video = `/assets/video/testimonial-${n}.mp4`;
     if (fs.existsSync(path.join(VIDEO_DIR, `testimonial-${n}.webp`))) v.poster = `/assets/video/testimonial-${n}.webp`;
-    if (VIDEO_META[n]) v.dur = VIDEO_META[n];
+    const m = VIDEO_META[n];
+    if (m) { v.dur = m.dur || m; if (m.w && m.h) v.shape = m.w > m.h ? 'landscape' : 'portrait'; }
   } else {
     v.video = `/assets/video/${v.player}.mp4`;
   }
@@ -184,7 +185,7 @@ const blogCard = (p, i, wide) => `
 </a>`;
 
 const vtCard = (v) => `
-<button type="button" class="vt-card" data-video="${v.video}" data-poster="${v.poster || imgSrc(v.player)}" data-name="${esc(v.name)}" data-sub="${esc(plain(v.sub))}" data-quote="“${esc(v.quote)}”" aria-label="Play video: ${esc(v.name)}">
+<button type="button" class="vt-card" data-video="${v.video}" data-shape="${v.shape || 'portrait'}" data-poster="${v.poster || imgSrc(v.player)}" data-name="${esc(v.name)}" data-sub="${esc(plain(v.sub))}" data-quote="“${esc(v.quote)}”" aria-label="Play video: ${esc(v.name)}">
   ${img(v.img, '', 400, 711)}
   <span class="vt-card__scrim"></span>
   <span class="vt-card__top"><span class="tag">Client story</span><span class="duration">${v.dur}</span></span>
