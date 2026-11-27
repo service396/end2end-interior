@@ -150,6 +150,19 @@ const VIDEOS = [
   { img: '4e0a46d5', player: '1a765f7f', dur: '1:16', quote: 'The material, design and finishing were very good.', name: 'Partha Sarathi Mondal', sub: `2 BHK${dot}Dakshineswar${dot}Civil engineer`, video: 'AUTO' },
   { img: 'ea126b0f', player: '854ca387', dur: '0:30', quote: 'Everything was done flawlessly. I would recommend them to everyone.', name: 'Tania Ghosh', sub: `Home interior${dot}Kolkata`, video: 'AUTO' },
 ];
+// Full testimonial videos (with sound) replace the 8-second Figma previews when present: see tools/add-video.sh
+const VIDEO_DIR = path.join(ROOT, 'static/assets/video');
+const VIDEO_META = (() => { try { return JSON.parse(fs.readFileSync(path.join(VIDEO_DIR, 'videos.json'), 'utf8')); } catch (e) { return {}; } })();
+VIDEOS.forEach((v, i) => {
+  const n = i + 1;
+  if (fs.existsSync(path.join(VIDEO_DIR, `testimonial-${n}.mp4`))) {
+    v.video = `/assets/video/testimonial-${n}.mp4`;
+    if (fs.existsSync(path.join(VIDEO_DIR, `testimonial-${n}.webp`))) v.poster = `/assets/video/testimonial-${n}.webp`;
+    if (VIDEO_META[n]) v.dur = VIDEO_META[n];
+  } else {
+    v.video = `/assets/video/${v.player}.mp4`;
+  }
+});
 const plain = (s) => s.replace(/&nbsp;/g, ' ').replace(/\s+·\s+/g, ' · ');
 
 const projectCard = (p, i, wide) => `
@@ -171,7 +184,7 @@ const blogCard = (p, i, wide) => `
 </a>`;
 
 const vtCard = (v) => `
-<button type="button" class="vt-card" data-video="${v.video === 'AUTO' ? `/assets/video/${v.player}.mp4` : v.video}" data-poster="${imgSrc(v.player)}" data-name="${esc(v.name)}" data-sub="${esc(plain(v.sub))}" data-quote="“${esc(v.quote)}”" aria-label="Play video: ${esc(v.name)}">
+<button type="button" class="vt-card" data-video="${v.video}" data-poster="${v.poster || imgSrc(v.player)}" data-name="${esc(v.name)}" data-sub="${esc(plain(v.sub))}" data-quote="“${esc(v.quote)}”" aria-label="Play video: ${esc(v.name)}">
   ${img(v.img, '', 400, 711)}
   <span class="vt-card__scrim"></span>
   <span class="vt-card__top"><span class="tag">Client story</span><span class="duration">${v.dur}</span></span>

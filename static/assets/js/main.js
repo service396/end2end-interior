@@ -6,11 +6,6 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* Header: border + slight shrink after 40px */
-  var header = $('.header');
-  var onScroll = function () { header && header.classList.toggle('is-scrolled', window.scrollY > 40); };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
 
   /* Mobile menu */
   var burger = $('.burger');

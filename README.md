@@ -11,7 +11,7 @@ Total CSS + JS is about 50 KB before gzip, and the fonts (Jost, Inter) are self-
 
 ## Editing content
 All page content lives in `src/build.js`: projects in `PROJECTS`, blog posts in `POSTS`, video testimonials in `VIDEOS`, and FAQs in `FAQS`.
-- **Add a video:** put the MP4 in `static/assets/video/` and set `video: '/assets/video/name.mp4'` on that entry in `VIDEOS`. Right now each pop-up plays the 8-second preview clip from Figma.
+- **Add the full videos (with sound):** run `tools/add-video.sh 1 path/to/video.mp4`, then do the same with 2 and 3 for the other cards, in the order shown on the site. The script compresses each video, keeps the sound, grabs a poster frame and writes the real duration onto the card. Then build and push. Until then, each pop-up plays the 8-second preview clip from Figma.
 - **Phone number:** search for `+91 XXXXX XXXXX` and `tel:+910000000000`.
 
 ## Backend (forms)
