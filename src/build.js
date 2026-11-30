@@ -147,7 +147,7 @@ const POSTS = [
 ];
 
 const VIDEOS = [
-  { img: 'b319c1cd', player: '6137636d', dur: '2:00', quote: 'I was in Delhi, yet the team guided me through every stage. I am truly satisfied.', name: '[Name to confirm]', sub: `Flat${dot}Kolkata${dot}Client based in Delhi`, video: 'AUTO' },
+  { img: 'b319c1cd', player: '6137636d', dur: '2:00', quote: 'I was in Delhi, yet the team guided me through every stage. I am truly satisfied.', name: 'Sanjay Kumar Kundu', sub: `IT professional${dot}Kolkata flat${dot}Based in Delhi`, video: 'AUTO' },
   { img: '4e0a46d5', player: '1a765f7f', dur: '1:16', quote: 'The material, design and finishing were very good.', name: 'Partha Sarathi Mondal', sub: `2 BHK${dot}Dakshineswar${dot}Civil engineer`, video: 'AUTO' },
   { img: 'ea126b0f', player: '854ca387', dur: '0:30', quote: 'Everything was done flawlessly. I would recommend them to everyone.', name: 'Tania Ghosh', sub: `Home interior${dot}Kolkata`, video: 'AUTO' },
 ];
