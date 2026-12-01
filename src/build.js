@@ -66,7 +66,7 @@ const footer = `
         <a href="/services/#plan-design">Space Planning</a><a href="/services/#plan-design">3D Visualization</a><a href="/services/#furnish-style">Furniture &amp; Carpentry</a><a href="/services/#build-services">Lighting &amp; Electrical</a><a href="/services/#build-services">Civil Work</a><a href="/services/#build-services">Home Automation &amp; AV</a>
       </div>
       <div class="footer__col">${eyebrow('Studio', 'eyebrow--muted')}
-        <span>Kolkata, West Bengal</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=22.6729965,88.3219452" target="_blank" rel="noopener">Kolkata, West Bengal</a>
         <a href="tel:+910000000000">+91 XXXXX XXXXX</a>
         <a class="break-anywhere" href="mailto:hello@end2endinterior.com">hello@end2endinterior.com</a>
         <span>Mon to Sun, 10am to 7pm</span>
@@ -707,7 +707,7 @@ pages['contact/index.html'] = layout({
     <h1 class="display" data-reveal style="--i:1">Book a free<br>consultation.</h1>
     <p class="lead" data-reveal style="--i:2">Tell us a little about your space. We will call you within one working day to set up an initial meeting, at our studio or at your site.</p>
     <dl class="contact__info" data-reveal style="--i:3">
-      <div><dt class="eyebrow">Studio</dt><dd>Kolkata, West Bengal</dd></div>
+      <div><dt class="eyebrow">Studio</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=22.6729965,88.3219452" target="_blank" rel="noopener">Kolkata, West Bengal</a></dd></div>
       <div><dt class="eyebrow">Call</dt><dd><a href="tel:+910000000000">+91 XXXXX XXXXX</a></dd></div>
       <div><dt class="eyebrow">Email</dt><dd><a class="break-anywhere" href="mailto:hello@end2endinterior.com">hello@end2endinterior.com</a></dd></div>
       <div><dt class="eyebrow">Hours</dt><dd>Monday to Sunday, 10am to 7pm</dd></div>
@@ -742,7 +742,7 @@ pages['contact/index.html'] = layout({
   <div class="stack g-20" data-reveal>${eyebrow('FAQ')}<h2 class="h1">Before you book.</h2></div>
   <div data-reveal>${FAQS.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary><span class="h3">${q}</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p class="body">${a}</p></div></details>`).join('')}</div>
 </div></section>
-<div class="map"><iframe title="End2End Interior studio location, Kolkata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kolkata,+West+Bengal&output=embed"></iframe></div>`,
+<div class="map"><iframe title="End2End Interior studio location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=22.6729965,88.3219452&z=16&output=embed"></iframe><a class="btn btn--light map__btn" href="https://www.google.com/maps/search/?api=1&query=22.6729965,88.3219452" target="_blank" rel="noopener">Get directions</a></div>`,
 });
 
 pages['thank-you/index.html'] = layout({
